@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presenter Console — The Quantum Odyssey</title>
+    <style>
+        :root {
+            --bg: #070a12; --panel: #0f1523; --ink: #f8f5ef; --muted: #98a2b3;
+            --gold: #e8b86d; --cyan: #60a5fa; --border: rgba(232, 184, 109, 0.28);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background: var(--bg); color: var(--ink);
+            font-family: 'Segoe UI', Tahoma, system-ui, sans-serif;
+            min-height: 100vh; display: grid; grid-template-rows: auto 1fr auto; gap: 1rem;
+            padding: 1.1rem 1.4rem;
+        }
+        header {
+            display: flex; align-items: center; justify-content: space-between;
+            border-bottom: 1px solid var(--border); padding-bottom: 0.75rem; direction: ltr;
+        }
+        .title { font-family: Consolas, monospace; font-size: 0.85rem; letter-spacing: 0.14em; color: var(--gold); }
+        .timer-box { display: flex; align-items: center; gap: 0.7rem; font-family: Consolas, monospace; font-size: 1.1rem; }
+        main { display: grid; grid-template-columns: 1.55fr 1fr; gap: 1.1rem; min-height: 0; }
+        .card {
+            background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+            padding: 1.15rem 1.3rem; display: flex; flex-direction: column; gap: 0.85rem; overflow-y: auto;
+        }
+        .act-label { font-family: Consolas, monospace; font-size: 0.82rem; letter-spacing: 0.12em; color: var(--gold); direction: ltr; text-align: left; }
+        .script-list { list-style: none; display: flex; flex-direction: column; gap: 0.9rem; }
+        .script-list li {
+            font-size: 1.24rem; line-height: 1.72; color: #ffffff;
+            padding-right: 0.9rem; border-right: 3px solid var(--gold);
+        }
+        .cue-tag {
+            display: inline-block; font-family: Consolas, monospace; font-size: 0.74rem; font-weight: 700;
+            background: var(--gold); color: #070a12; padding: 0.12rem 0.5rem; border-radius: 4px;
+            margin-left: 0.5rem; direction: ltr;
+        }
+        .info-box {
+            padding: 0.85rem; border-radius: 8px; background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.08); direction: ltr; text-align: left;
+        }
+        .info-title { font-family: Georgia, serif; font-size: 1.15rem; color: var(--ink); margin-bottom: 0.35rem; }
+        .info-meta { font-family: Consolas, monospace; font-size: 0.78rem; color: var(--cyan); }
+        .next-box {
+            margin-top: auto; padding-top: 0.75rem; border-top: 1px solid rgba(255,255,255,0.1);
+            font-family: Consolas, monospace; font-size: 0.86rem; color: var(--muted); direction: ltr; text-align: left;
+        }
+        footer {
+            display: flex; align-items: center; justify-content: space-between;
+            border-top: 1px solid var(--border); padding-top: 0.75rem; direction: ltr;
+        }
+        button {
+            min-height: 44px; padding: 0.55rem 1.2rem; border-radius: 999px;
+            border: 1px solid var(--border); background: var(--panel); color: var(--ink);
+            font-weight: 600; cursor: pointer;
+        }
+        button.primary { background: var(--gold); color: #070a12; border-color: var(--gold); }
+        button.demo { background: rgba(96, 165, 250, 0.2); border-color: var(--cyan); color: #e0f2fe; }
+        button:disabled { opacity: 0.35; cursor: not-allowed; }
+        @media (max-width: 800px) { main { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="title">QUANTUM ODYSSEY · PRESENTER CONSOLE (SYNCED LIVE)</div>
+        <div class="timer-box">
+            <span id="clock">00:00</span>
+            <button id="resetTimerBtn" type="button" style="min-height:34px;padding:0 0.85rem;font-size:0.78rem;">Reset</button>
+        </div>
+    </header>
+
+    <main>
+        <section class="card">
+            <div class="act-label" id="actHeader">STATION 01 — THE QUESTION (01 / 14)</div>
+            <ul class="script-list" id="cueList"></ul>
+        </section>
+        <aside class="card">
+            <div class="act-label">PROJECTOR LIVE STATUS</div>
+            <div class="info-box">
+                <div class="info-title" id="screenTitle">Thousands of Years Solved in Minutes?</div>
+                <div class="info-meta" id="screenTelemetry">CRYOGENIC CORE · 15 mK</div>
+            </div>
+            <button id="remoteDemoBtn" class="demo" type="button" disabled>⚡ No Interactive Demo on This Station</button>
+            <div class="next-box" id="nextInfo">UP NEXT: STATION 02 — ATOMIC REALM</div>
+        </aside>
+    </main>
+
+    <footer>
+        <div style="display:flex;gap:0.65rem;">
+            <button id="prevBtn" type="button">← Previous Station</button>
+            <button id="nextBtn" class="primary" type="button">Next Station →</button>
+        </div>
+        <span style="font-family:Consolas,monospace;font-size:0.78rem;color:var(--muted);">Keys: ← → Space · D = Fire Live 3D Demo</span>
+    </footer>
+
+    <script src="./data.js"></script>
+    <script>
+        const STATIONS = window.QUANTUM_STATIONS || [];
+        let cur = Number(localStorage.getItem('quantum_active_station') || 0);
+        if (Number.isNaN(cur) || cur < 0 || cur >= STATIONS.length) cur = 0;
+
+        const ch = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('quantum_odyssey_sync') : null;
+        const actHeader = document.getElementById('actHeader');
+        const cueList = document.getElementById('cueList');
+        const screenTitle = document.getElementById('screenTitle');
+        const screenTelemetry = document.getElementById('screenTelemetry');
+        const remoteDemoBtn = document.getElementById('remoteDemoBtn');
+        const nextInfo = document.getElementById('nextInfo');
+        const clockEl = document.getElementById('clock');
+        let startMs = Date.now();
+
+        function render(idx) {
+            cur = Math.max(0, Math.min(STATIONS.length - 1, idx));
+            const st = STATIONS[cur];
+            actHeader.textContent = `STATION ${st.num} — ${st.short.toUpperCase()} (${st.num} / ${STATIONS.length})`;
+            cueList.innerHTML = st.cues.map((c) => `<li><span class="cue-tag">${c.tag}</span>${c.text}</li>`).join('');
+            screenTitle.textContent = st.title.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+            screenTelemetry.textContent = st.telemetry;
+            if (st.demoAction) {
+                remoteDemoBtn.disabled = false;
+                remoteDemoBtn.textContent = `⚡ Remote Trigger: ${st.demoAction.label}`;
+            } else {
+                remoteDemoBtn.disabled = true;
+                remoteDemoBtn.textContent = '⚡ No Interactive Demo on This Station';
+            }
+            const nx = STATIONS[cur + 1];
+            nextInfo.textContent = nx ? `UP NEXT: STATION ${nx.num} — ${nx.short.toUpperCase()}` : 'FINAL STATION — OPEN FOR Q&A';
+        }
+
+        function pushSlide(idx) {
+            render(idx);
+            localStorage.setItem('quantum_active_station', String(cur));
+            if (ch) ch.postMessage({ slide: cur });
+        }
+
+        if (ch) {
+            ch.onmessage = (ev) => {
+                if (ev.data && typeof ev.data.slide === 'number' && ev.data.slide !== cur) render(ev.data.slide);
+            };
+        }
+        window.addEventListener('storage', (ev) => {
+            if (ev.key === 'quantum_active_station' && ev.newValue !== null) {
+                const n = Number(ev.newValue);
+                if (!Number.isNaN(n) && n !== cur) render(n);
+            }
+        });
+
+        document.getElementById('prevBtn').addEventListener('click', () => pushSlide(cur - 1));
+        document.getElementById('nextBtn').addEventListener('click', () => pushSlide(cur + 1));
+        remoteDemoBtn.addEventListener('click', () => { if (ch) ch.postMessage({ triggerDemo: true }); });
+        document.getElementById('resetTimerBtn').addEventListener('click', () => { startMs = Date.now(); });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); pushSlide(cur + 1); }
+            else if (e.key === 'ArrowLeft') { e.preventDefault(); pushSlide(cur - 1); }
+            else if ((e.key === 'd' || e.key === 'D') && !remoteDemoBtn.disabled) remoteDemoBtn.click();
+        });
+
+        setInterval(() => {
+            const s = Math.floor((Date.now() - startMs) / 1000);
+            clockEl.textContent = `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+        }, 500);
+
+        render(cur);
+    </script>
+</body>
+</html>
