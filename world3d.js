@@ -169,9 +169,9 @@
     const emeraldGlowMat = new THREE.MeshPhysicalMaterial({ color: '#6ee7b7', emissive: '#10b981', emissiveIntensity: 1.35, metalness: 0.2, roughness: 0.2 });
 
     // =========================================================
-    // 1. CONTINUOUS 3D FLIGHT CORRIDOR (14 STATIONS IN ONE SPACE!)
+    // 1. CONTINUOUS 3D FLIGHT CORRIDOR (13 STATIONS IN ONE SPACE!)
     // =========================================================
-    const NUM_STATIONS = 14;
+    const NUM_STATIONS = 13;
     const STEP_Z = 32;
     const stationCenters = [];
     const camWaypoints = [];
@@ -186,10 +186,10 @@
       stationCenters.push(center);
       camWaypoints.push(new THREE.Vector3(cx, cy + 0.18, cz + 11.4));
       lookWaypoints.push(new THREE.Vector3(cx, cy, cz));
-      const isCentered = (i === 12 || i === 13);
+      const isCentered = (i === 11 || i === 12);
       probeWaypoints.push(new THREE.Vector3(
         cx + (isCentered ? 0 : 3.25),
-        cy + (i === 12 ? -1.95 : (i === 13 ? 0.0 : 2.15)),
+        cy + (i === 11 ? -1.95 : (i === 12 ? 0.0 : 2.15)),
         cz + 0.4
       ));
     }
@@ -602,68 +602,9 @@
       };
     }
 
-    // --- STATION 06: QUANTUM INTERFERENCE — REAL 3D SMOOTH LIQUID METALLIC WAVE TANK ---
+    // --- STATION 06: INSIDE A QUANTUM CIRCUIT (3D RAILS + GATES + LIVE PHOTON PULSE) ---
     {
       const g = makeStationRoot(5);
-      const waveGeo = new THREE.PlaneGeometry(5.2, 4.2, 54, 44);
-      waveGeo.rotateX(-Math.PI / 2);
-      const waveMat = new THREE.MeshPhysicalMaterial({
-        color: '#1e40af', emissive: '#0c2754', emissiveIntensity: 0.45,
-        metalness: 0.78, roughness: 0.16, clearcoat: 1.0, clearcoatRoughness: 0.08, envMapIntensity: 2.3, side: THREE.DoubleSide
-      });
-      const waveMesh = new THREE.Mesh(waveGeo, waveMat);
-      waveMesh.position.y = -0.35;
-
-      // Sculpted brushed-gold wave tank bezel & twin wave emitter pillars
-      const tankFrame = new THREE.Mesh(new THREE.BoxGeometry(5.4, 0.14, 4.4), obsidianMat);
-      tankFrame.position.y = -0.82;
-      const emitA = new THREE.Mesh(new THREE.SphereGeometry(0.18, 24, 24), goldGlowMat);
-      emitA.position.set(-1.35, 0.15, 0);
-      const emitB = new THREE.Mesh(new THREE.SphereGeometry(0.18, 24, 24), cyanGlowMat);
-      emitB.position.set(1.35, 0.15, 0);
-
-      const tankGroup = new THREE.Group();
-      tankGroup.rotation.set(0.46, -0.32, 0);
-      tankGroup.add(waveMesh, tankFrame, emitA, emitB);
-      g.add(tankGroup);
-
-      let destructive = false;
-      let phaseShift = 0;
-
-      demoTriggers[5] = () => {
-        destructive = !destructive;
-        return {
-          status: destructive
-            ? 'Destructive Interference (Phase π) — Opposite Waves Cancel Wrong Answers!'
-            : 'Constructive Interference (Phase 0) — Aligned Waves Amplify Right Answer!',
-          nextLabel: destructive ? 'Switch: Constructive Amplification' : 'Switch: Destructive Cancellation',
-          telemetry: destructive ? 'WAVE PHASE · DESTRUCTIVE (π)' : 'WAVE PHASE · CONSTRUCTIVE (0)'
-        };
-      };
-
-      const basePos = waveGeo.attributes.position.array.slice();
-      stationUpdaters[5] = (t) => {
-        const targetPhase = destructive ? Math.PI : 0;
-        phaseShift += (targetPhase - phaseShift) * 0.08;
-        const pos = waveGeo.attributes.position;
-        for (let i = 0; i < pos.count; i++) {
-          const x = basePos[i * 3];
-          const z = basePos[i * 3 + 2];
-          const d1 = Math.hypot(x + 1.35, z);
-          const d2 = Math.hypot(x - 1.35, z);
-          const w1 = Math.sin(d1 * 4.4 - t * 4.2) * Math.exp(-d1 * 0.22);
-          const w2 = Math.sin(d2 * 4.4 - t * 4.2 + phaseShift) * Math.exp(-d2 * 0.22);
-          pos.setY(i, (w1 + w2) * 0.44);
-        }
-        pos.needsUpdate = true;
-        waveGeo.computeVertexNormals();
-        tankGroup.rotation.y = -0.32 + Math.sin(t * 0.35) * 0.15;
-      };
-    }
-
-    // --- STATION 07: INSIDE A QUANTUM CIRCUIT (3D RAILS + GATES + LIVE PHOTON PULSE) ---
-    {
-      const g = makeStationRoot(6);
       const circ = new THREE.Group();
       circ.rotation.set(0.14, -0.32, 0);
       g.add(circ);
@@ -721,14 +662,14 @@
       let pulseSpeed = 0.28;
       let shots = 0;
 
-      demoTriggers[6] = () => {
+      demoTriggers[5] = () => {
         pulseU = 0;
         pulseSpeed = 0.85;
         shots += 1024;
         return `Circuit Fired (${shots.toLocaleString()} Shots) — H → CNOT → Measurement Complete!`;
       };
 
-      stationUpdaters[6] = (t) => {
+      stationUpdaters[5] = (t) => {
         pulseU = (pulseU + 0.014 * pulseSpeed) % 1;
         if (pulseU > 0.94) pulseSpeed = 0.28;
         photons.forEach((p, i) => {
@@ -742,9 +683,9 @@
       };
     }
 
-    // --- STATION 08: REAL-WORLD BREAKTHROUGHS — PHOTOREALISTIC 3D DRUG MOLECULE ---
+    // --- STATION 07: REAL-WORLD BREAKTHROUGHS — PHOTOREALISTIC 3D DRUG MOLECULE ---
     {
-      const g = makeStationRoot(7);
+      const g = makeStationRoot(6);
       const mol = new THREE.Group();
       const atomsData = [
         { p: [0, 0, 0], c: obsidianMat, r: 0.34 },
@@ -779,15 +720,15 @@
       mol.add(outerHalo);
       g.add(mol);
 
-      stationUpdaters[7] = (t) => {
+      stationUpdaters[6] = (t) => {
         mol.rotation.y = t * 0.35;
         mol.rotation.x = Math.sin(t * 0.5) * 0.22;
       };
     }
 
-    // --- STATION 09: CRYPTOGRAPHY — MACHINED RSA VAULT vs. SAPPHIRE POST-QUANTUM SHIELD ---
+    // --- STATION 08: CRYPTOGRAPHY — MACHINED RSA VAULT vs. SAPPHIRE POST-QUANTUM SHIELD ---
     {
-      const g = makeStationRoot(8);
+      const g = makeStationRoot(7);
       const vault = new THREE.Group();
       const rsaCore = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.62, 0.42, 32), goldMat);
       rsaCore.rotation.x = Math.PI / 2;
@@ -805,12 +746,12 @@
       g.add(vault);
 
       let attackT = 0;
-      demoTriggers[8] = () => {
+      demoTriggers[7] = () => {
         attackT = 1.0;
         return 'Shor Pulse Unlocked Legacy RSA Ring — Deflected Safely by Post-Quantum Shield!';
       };
 
-      stationUpdaters[8] = (t) => {
+      stationUpdaters[7] = (t) => {
         const boost = attackT * 4.5;
         rsaRing1.rotation.z = t * 0.5 + boost;
         rsaRing2.rotation.z = -t * 0.7 - boost * 1.3;
@@ -822,9 +763,9 @@
       };
     }
 
-    // --- STATION 10: THE GLOBAL QUANTUM RACE — 3 MUSEUM 3D PROCESSOR CHIPS ---
+    // --- STATION 09: THE GLOBAL QUANTUM RACE — 3 MUSEUM 3D PROCESSOR CHIPS ---
     {
-      const g = makeStationRoot(9);
+      const g = makeStationRoot(8);
       const trio = new THREE.Group();
       g.add(trio);
 
@@ -880,12 +821,12 @@
       let focusIdx = -1;
       const chipNames = ['Google Willow (2024)', 'IBM Quantum Processors', 'Microsoft Majorana 1 (2025)'];
 
-      demoTriggers[9] = () => {
+      demoTriggers[8] = () => {
         focusIdx = (focusIdx + 1) % 3;
         return `Spotlighting: ${chipNames[focusIdx]}`;
       };
 
-      stationUpdaters[9] = (t) => {
+      stationUpdaters[8] = (t) => {
         chips.forEach((ch, idx) => {
           const isHot = focusIdx === idx;
           const targetS = isHot ? 1.24 : (focusIdx === -1 ? 1.0 : 0.86);
@@ -895,9 +836,9 @@
       };
     }
 
-    // --- STATION 11: ENGINEERING CHALLENGES — 15 mK CRYO CHAMBER + THERMAL NOISE ---
+    // --- STATION 10: ENGINEERING CHALLENGES — 15 mK CRYO CHAMBER + THERMAL NOISE ---
     {
-      const g = makeStationRoot(10);
+      const g = makeStationRoot(9);
       const bell = new THREE.Mesh(new THREE.CylinderGeometry(1.65, 1.65, 3.1, 48, 1, true), sapphireGlassMat);
       const capTop = new THREE.Mesh(new THREE.CylinderGeometry(1.72, 1.72, 0.16, 48), titaniumMat); capTop.position.y = 1.56;
       const capBot = new THREE.Mesh(new THREE.CylinderGeometry(1.72, 1.72, 0.16, 48), titaniumMat); capBot.position.y = -1.56;
@@ -915,7 +856,7 @@
       g.add(bell, capTop, capBot, fragileCore, stabRingA, stabRingB);
 
       let cryoLocked = false;
-      demoTriggers[10] = () => {
+      demoTriggers[9] = () => {
         cryoLocked = !cryoLocked;
         return {
           status: cryoLocked
@@ -926,7 +867,7 @@
         };
       };
 
-      stationUpdaters[10] = (t) => {
+      stationUpdaters[9] = (t) => {
         if (!cryoLocked) {
           fragileCore.position.set(Math.sin(t * 28) * 0.18, Math.cos(t * 33) * 0.18, Math.sin(t * 22) * 0.14);
           fragileCore.material = crimsonGlowMat;
@@ -946,9 +887,9 @@
       };
     }
 
-    // --- STATION 12: THE HYBRID FUTURE (QUANTUM CORE + CLASSICAL AI BLADES) ---
+    // --- STATION 11: THE HYBRID FUTURE (QUANTUM CORE + CLASSICAL AI BLADES) ---
     {
-      const g = makeStationRoot(11);
+      const g = makeStationRoot(10);
       const hyb = new THREE.Group();
       const qCore = new THREE.Mesh(new THREE.SphereGeometry(0.75, 40, 40), goldGlowMat);
       const qRing = new THREE.Mesh(new THREE.TorusGeometry(1.25, 0.04, 16, 72), goldMat);
@@ -972,30 +913,30 @@
       hyb.rotation.x = 0.25;
       g.add(hyb);
 
-      stationUpdaters[11] = (t) => {
+      stationUpdaters[10] = (t) => {
         bladeRing.rotation.y = t * 0.28;
         qRing.rotation.z = -t * 0.75;
       };
     }
 
-    // --- STATION 13: MYTHS VS REALITY — CENTERED ARCHITECTURAL BALANCE BEAM ---
+    // --- STATION 12: MYTHS VS REALITY — CENTERED ARCHITECTURAL BALANCE BEAM ---
     {
-      const g = makeStationRoot(12, true);
+      const g = makeStationRoot(11, true);
       const pillar = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.22, 3.6, 24), obsidianMat);
       const cap = new THREE.Mesh(new THREE.OctahedronGeometry(0.28, 1), goldMat); cap.position.y = 1.9;
       const beam = new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.12, 0.16), goldMat); beam.position.y = 1.4;
       const ringL = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.035, 14, 48), crimsonGlowMat); ringL.position.set(-1.55, 0.9, 0);
       const ringR = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.035, 14, 48), emeraldGlowMat); ringR.position.set(1.55, 0.9, 0);
       g.add(pillar, cap, beam, ringL, ringR);
-      stationUpdaters[12] = (t) => {
+      stationUpdaters[11] = (t) => {
         beam.rotation.z = Math.sin(t * 1.1) * 0.04;
         cap.rotation.y = t * 0.7;
       };
     }
 
-    // --- STATION 14: GRAND QUANTUM PORTAL FINALE (CENTERED) ---
+    // --- STATION 13: GRAND QUANTUM PORTAL FINALE (CENTERED) ---
     {
-      const g = makeStationRoot(13, true);
+      const g = makeStationRoot(12, true);
       const ringOuter = new THREE.Mesh(new THREE.TorusGeometry(3.35, 0.075, 24, 128), goldMat);
       const ringMid = new THREE.Mesh(new THREE.TorusGeometry(2.85, 0.045, 20, 110), titaniumMat);
       const ringInner = new THREE.Mesh(new THREE.TorusGeometry(2.38, 0.032, 18, 96), cyanGlowMat);
@@ -1005,7 +946,7 @@
       horizonGlow.scale.set(6.4, 6.4, 1);
       g.add(ringOuter, ringMid, ringInner, horizonGlow);
 
-      stationUpdaters[13] = (t) => {
+      stationUpdaters[12] = (t) => {
         ringOuter.rotation.z = t * 0.14;
         ringMid.rotation.z = -t * 0.22;
         ringMid.rotation.x = Math.sin(t * 0.4) * 0.14;

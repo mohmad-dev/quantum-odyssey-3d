@@ -120,36 +120,13 @@ window.QUANTUM_STATIONS = [
   {
     id: 5,
     num: '06',
-    short: 'Interference',
-    telemetry: 'WAVE PHASE · CONSTRUCTIVE',
-    accent: '#38B2AC',
-    particleColor: '#5EEAD4',
-    layout: 'left',
-    chord: [174.61, 261.63, 392.0],
-    kicker: 'STATION 06 · PROPERTY III',
-    title: 'QUANTUM <em>INTERFERENCE</em>',
-    lead: 'Like ripples colliding across water, quantum probability waves can reinforce each other — or erase each other completely.',
-    beats: [
-      { tag: 'AMPLIFY', copy: '<strong>Constructive Interference</strong> — aligned waves stack up, boosting the probability of the right answer.' },
-      { tag: 'CANCEL', copy: '<strong>Destructive Interference</strong> — opposing waves cancel out, wiping away wrong answers.' },
-      { tag: 'DESIGN', copy: '<strong>How Algorithms Win</strong> — quantum algorithms sculpt wave phases so correct solutions dominate.' }
-    ],
-    demoAction: { id: 'toggleInterference', label: 'Switch: Destructive Cancellation' },
-    cues: [
-      { tag: 'ANALOGY', text: '«تالت خاصية هي التداخل الكمومي (Quantum Interference) — زي موجتين في المياه قدامكم.»' },
-      { tag: 'LIVE DEMO', text: '«لو الموجتين متوافقتين بيقوّوا بعض (Constructive) لرفع احتمال الإجابة الصح — واضغط الزر لتريهم التعاكس (Destructive) اللي بيمسح الإجابات الغلط!»' }
-    ]
-  },
-  {
-    id: 6,
-    num: '07',
     short: 'How It Works',
     telemetry: 'CIRCUIT · H → CNOT → MEASURE',
     accent: '#E8B86D',
     particleColor: '#60A5FA',
     layout: 'left',
     chord: [220.0, 329.63, 440.0],
-    kicker: 'STATION 07 · THE PIPELINE',
+    kicker: 'STATION 06 · THE PIPELINE',
     title: 'INSIDE A <em>QUANTUM CIRCUIT</em>',
     lead: 'Quantum processors work hand-in-hand with classical computers across four tightly orchestrated stages.',
     beats: [
@@ -165,15 +142,15 @@ window.QUANTUM_STATIONS = [
     ]
   },
   {
-    id: 7,
-    num: '08',
+    id: 6,
+    num: '07',
     short: 'Breakthroughs',
     telemetry: 'SIMULATION · MOLECULAR SCALE',
     accent: '#34D399',
     particleColor: '#6EE7B7',
     layout: 'left',
     chord: [196.0, 293.66, 440.0],
-    kicker: 'STATION 08 · REAL-WORLD IMPACT',
+    kicker: 'STATION 07 · REAL-WORLD IMPACT',
     title: 'WHERE QUANTUM <em>CHANGES LIVES</em>',
     lead: 'Because nature itself is quantum, quantum computers are uniquely suited to simulate molecules, materials, and complex optimization.',
     beats: [
@@ -189,15 +166,15 @@ window.QUANTUM_STATIONS = [
     ]
   },
   {
-    id: 8,
-    num: '09',
+    id: 7,
+    num: '08',
     short: 'Cryptography',
     telemetry: 'SECURITY · SHOR vs PQC SHIELD',
     accent: '#F59E0B',
     particleColor: '#60A5FA',
     layout: 'left',
     chord: [146.83, 220.0, 311.13],
-    kicker: 'STATION 09 · CYBER SECURITY',
+    kicker: 'STATION 08 · CYBER SECURITY',
     title: 'CAN IT BREAK EVERY <em>PASSWORD</em>?',
     lead: 'Short answer: <strong>No.</strong> Quantum computing challenges specific legacy encryption — and is already inspiring stronger global defenses.',
     beats: [
@@ -212,15 +189,15 @@ window.QUANTUM_STATIONS = [
     ]
   },
   {
-    id: 9,
-    num: '10',
+    id: 8,
+    num: '09',
     short: 'Global Race',
     telemetry: 'FRONTIER HARDWARE · 2024–2025',
     accent: '#E8B86D',
     particleColor: '#F5D08A',
     layout: 'left',
     chord: [164.81, 246.94, 369.99],
-    kicker: 'STATION 10 · INDUSTRY LEADERS',
+    kicker: 'STATION 09 · INDUSTRY LEADERS',
     title: 'THE GLOBAL <em>QUANTUM RACE</em>',
     lead: 'The world’s leading technology labs are pursuing distinct architectures to achieve reliable, large-scale quantum computation.',
     beats: [
@@ -236,15 +213,15 @@ window.QUANTUM_STATIONS = [
     ]
   },
   {
-    id: 10,
-    num: '11',
+    id: 9,
+    num: '10',
     short: 'Challenges',
     telemetry: 'NOISE HAZARD · THERMAL DRIFT',
     accent: '#F87171',
     particleColor: '#7DD3FC',
     layout: 'left',
     chord: [138.59, 207.65, 293.66],
-    kicker: 'STATION 11 · THE ENGINEERING WALL',
+    kicker: 'STATION 10 · THE ENGINEERING WALL',
     title: 'WHY IT’S NOT ON YOUR <em>DESK</em> YET',
     lead: 'Quantum states are extraordinarily fragile — even a stray vibration or fraction of a degree of heat can destroy a calculation.',
     beats: [
@@ -259,15 +236,15 @@ window.QUANTUM_STATIONS = [
     ]
   },
   {
-    id: 11,
-    num: '12',
+    id: 10,
+    num: '11',
     short: 'Hybrid Future',
     telemetry: 'HORIZON · QUANTUM + CLASSICAL + AI',
     accent: '#F2C97D',
     particleColor: '#F5D08A',
     layout: 'left',
     chord: [220.0, 329.63, 493.88],
-    kicker: 'STATION 12 · THE HYBRID HORIZON',
+    kicker: 'STATION 11 · THE HYBRID HORIZON',
     title: 'QUANTUM + CLASSICAL + <em>AI</em>',
     lead: 'The future is not Quantum replacing Classical — it is hybrid cloud supercomputers uniting quantum physics with artificial intelligence.',
     beats: [
@@ -281,15 +258,15 @@ window.QUANTUM_STATIONS = [
     ]
   },
   {
-    id: 12,
-    num: '13',
+    id: 11,
+    num: '12',
     short: 'Myths vs Facts',
     telemetry: 'REALITY CHECK · CLEAR SCIENCE',
     accent: '#E8B86D',
     particleColor: '#E8B86D',
     layout: 'clash',
     chord: [164.81, 246.94, 311.13],
-    kicker: 'STATION 13 · SETTING THE RECORD STRAIGHT',
+    kicker: 'STATION 12 · SETTING THE RECORD STRAIGHT',
     title: '<em>MYTHS</em> VS. REALITY',
     myths: [
       { t: '✕ Faster at Everything', d: 'False — everyday apps, video, and browsing run far better on classical CPUs & GPUs.' },
@@ -309,17 +286,17 @@ window.QUANTUM_STATIONS = [
     ]
   },
   {
-    id: 13,
-    num: '14',
+    id: 12,
+    num: '13',
     short: 'New Doors',
     telemetry: 'PORTAL · END OF JOURNEY',
     accent: '#F5D08A',
     particleColor: '#F5D08A',
     layout: 'finale',
     chord: [130.81, 196.0, 261.63, 392.0],
-    kicker: 'STATION 14 · CONCLUSION',
+    kicker: 'STATION 13 · CONCLUSION',
     title: 'OPENING DOORS WE COULD <em>NEVER REACH</em> BEFORE',
-    lead: 'We began with a question about solving millennia-long problems in minutes. Today we saw that Quantum Computing is not science fiction — it is a real, rapidly evolving frontier powered by Qubits, Superposition, Entanglement, and Interference.',
+    lead: 'We began with a question about solving millennia-long problems in minutes. Today we saw that Quantum Computing is not science fiction — it is a real, rapidly evolving frontier powered by Qubits, Superposition, and Entanglement.',
     finaleQuote: '“Perhaps the greatest achievement of Quantum Computing is not solving problems faster — it is opening doors we could never reach before.”',
     thankYou: 'THANK YOU FOR YOUR ATTENTION',
     cues: [
